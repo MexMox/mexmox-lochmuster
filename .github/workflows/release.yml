@@ -34,7 +34,7 @@ jobs:
           echo "VERSION=$V" >> "$GITHUB_ENV"
 
       - name: Bauen
-        run: ./build.sh
+        run: bash build.sh
 
       - name: Release erstellen
         env:
