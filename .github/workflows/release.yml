@@ -4,6 +4,8 @@ name: Release
 on:
   push:
     tags: ["v*.*.*"]
+  release:
+    types: [published]
 
 permissions:
   contents: write
@@ -35,6 +37,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" "dist/mexmox-lochmuster-${VERSION}.zip" \
-            --title "MexMox Lochmuster ${VERSION}" \
-            --notes-file "release-notes/${GITHUB_REF_NAME}.md"
+          ZIP="dist/mexmox-lochmuster-${VERSION}.zip"
+          if gh release view "${GITHUB_REF_NAME}" -R "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            # Release wurde schon (z. B. im Browser) angelegt: Zip ersetzen
+            gh release upload "${GITHUB_REF_NAME}" "$ZIP" --clobber -R "${GITHUB_REPOSITORY}"
+          else
+            gh release create "${GITHUB_REF_NAME}" "$ZIP" \
+              --title "MexMox Lochmuster ${VERSION}" \
+              --notes-file "release-notes/${GITHUB_REF_NAME}.md" -R "${GITHUB_REPOSITORY}"
+          fi
