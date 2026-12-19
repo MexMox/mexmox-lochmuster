@@ -1,0 +1,8 @@
+/target
+/dist
+*.wasm
+*.zip
+# nur lokal
+WORKSHOP-VEROEFFENTLICHEN.md
+github-hochladen.cmd
+release.yml.txt

@@ -1,0 +1,40 @@
+# Baut das Plugin bei jedem Versions-Tag (v1.2.3) und hängt das Zip an das GitHub-Release.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust mit wasm32-Ziel
+        run: |
+          rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+          rustup default stable
+
+      - name: wasm-tools
+        run: cargo install wasm-tools --locked
+
+      - name: Version prüfen
+        run: |
+          V=$(python3 -c "import json;print(json.load(open('package/plugin.json'))['version'])")
+          test "v$V" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} passt nicht zu plugin.json ($V)"; exit 1; }
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+
+      - name: Bauen
+        run: ./build.sh
+
+      - name: Release erstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "dist/mexmox-lochmuster-${VERSION}.zip" \
+            --title "MexMox Lochmuster ${VERSION}" \
+            --notes-file "release-notes/${GITHUB_REF_NAME}.md"

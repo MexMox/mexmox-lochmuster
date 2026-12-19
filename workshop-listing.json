@@ -1,0 +1,11 @@
+{
+  "id": "mexmox-lochmuster",
+  "repo": "MexMox/mexmox-lochmuster",
+  "tier": "unverified",
+  "kind": "plugin",
+  "summary": "Cut ventilation slots, round holes or a hexagon honeycomb into a flat face, with edge margin, web width and depth.",
+  "tags": ["ventilation", "holes", "pattern", "honeycomb", "enclosure", "3d-printing"],
+  "licence": "MIT",
+  "homepage": "https://github.com/MexMox/mexmox-lochmuster",
+  "sources": []
+}

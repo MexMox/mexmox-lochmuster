@@ -1,0 +1,199 @@
+{
+  "id": "mexmox-lochmuster",
+  "name": "MexMox Lochmuster",
+  "version": "0.1.0",
+  "min_host_version": "0.67.1",
+  "description": "Lüftungsschlitze, runde Löcher oder Sechseck-Waben in eine ebene Fläche schneiden – mit Rand, Steg und Tiefe.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "updates": {
+    "github": "MexMox/mexmox-lochmuster"
+  },
+  "extensions": {
+    "mexmox": {
+      "homepage": "https://github.com/MexMox/mexmox-lochmuster",
+      "license": "MIT",
+      "language": "de"
+    }
+  },
+  "runtime": {
+    "module": "mexmox-lochmuster.wasm",
+    "commands": [
+      "model.faces",
+      "sketch.create",
+      "sketch.inspect",
+      "sketch.circle.center",
+      "sketch.polygon.circumscribed",
+      "sketch.slot.center_to_center",
+      "sketch.finish",
+      "sketch.cancel",
+      "inspect.classify_points",
+      "solid.extrude"
+    ],
+    "entries": [
+      {
+        "name": "lochmuster",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Lochmuster",
+          "description": "Lüftungsschlitze, Löcher oder Waben in eine ebene Fläche schneiden",
+          "x-solidcraft-icon": "icons/lochmuster.svg",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Muster schneiden",
+          "required": [
+            "flaeche"
+          ],
+          "properties": {
+            "flaeche": {
+              "type": "array",
+              "title": "Fläche",
+              "description": "Die ebene Fläche, in die das Muster kommt",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object"
+              },
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "muster": {
+              "type": "string",
+              "title": "Muster",
+              "default": "schlitze",
+              "oneOf": [
+                {
+                  "const": "schlitze",
+                  "title": "Lüftungsschlitze"
+                },
+                {
+                  "const": "loecher",
+                  "title": "Runde Löcher"
+                },
+                {
+                  "const": "waben",
+                  "title": "Sechseck-Waben"
+                }
+              ],
+              "x-solidcraft-section": "Muster"
+            },
+            "schlitzbreite": {
+              "type": "number",
+              "title": "Schlitzbreite",
+              "default": 4,
+              "minimum": 1,
+              "maximum": 50,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "muster",
+                "eq": "schlitze"
+              }
+            },
+            "schlitzlaenge": {
+              "type": "number",
+              "title": "Schlitzlänge",
+              "default": 40,
+              "minimum": 3,
+              "maximum": 500,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "muster",
+                "eq": "schlitze"
+              }
+            },
+            "richtung": {
+              "type": "string",
+              "title": "Richtung",
+              "default": "waagerecht",
+              "oneOf": [
+                {
+                  "const": "waagerecht",
+                  "title": "Waagerecht"
+                },
+                {
+                  "const": "senkrecht",
+                  "title": "Senkrecht"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "muster",
+                "eq": "schlitze"
+              }
+            },
+            "durchmesser": {
+              "type": "number",
+              "title": "Lochdurchmesser",
+              "default": 5,
+              "minimum": 1,
+              "maximum": 100,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "muster",
+                "eq": "loecher"
+              }
+            },
+            "versetzt": {
+              "type": "boolean",
+              "title": "Reihen versetzt",
+              "default": true,
+              "x-solidcraft-visible-when": {
+                "field": "muster",
+                "eq": "loecher"
+              }
+            },
+            "schluesselweite": {
+              "type": "number",
+              "title": "Schlüsselweite",
+              "default": 8,
+              "minimum": 2,
+              "maximum": 100,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "muster",
+                "eq": "waben"
+              }
+            },
+            "steg": {
+              "type": "number",
+              "title": "Steg",
+              "description": "Material zwischen zwei Öffnungen",
+              "default": 3,
+              "minimum": 0.8,
+              "maximum": 50,
+              "unit": "mm"
+            },
+            "rand": {
+              "type": "number",
+              "title": "Randabstand",
+              "description": "Abstand der Öffnungen zum Rand der Fläche",
+              "default": 5,
+              "minimum": 0,
+              "maximum": 200,
+              "unit": "mm",
+              "x-solidcraft-section": "Schnitt"
+            },
+            "tiefe": {
+              "type": "number",
+              "title": "Tiefe",
+              "description": "0 = ganz durch",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 500,
+              "unit": "mm"
+            }
+          }
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 2000000000,
+      "deadline_ms": 30000,
+      "memory_mib": 64
+    }
+  }
+}
