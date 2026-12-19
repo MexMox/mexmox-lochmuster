@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "mexmox-lochmuster",
+  "name": "MexMox Lochmuster",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "MIT",
+  "min_app_version": "0.67.1",
+  "summary": "Cut ventilation slots, round holes or a hexagon honeycomb into a flat face, with edge margin, web width and depth.",
+  "description": "README.md",
+  "category": "generators",
+  "tags": [
+    "ventilation",
+    "holes",
+    "pattern",
+    "honeycomb",
+    "enclosure",
+    "3d-printing"
+  ],
+  "permissions": [
+    "commands:model",
+    "commands:sketch",
+    "commands:inspect",
+    "commands:solid"
+  ],
+  "files": [
+    {
+      "asset": "mexmox-lochmuster-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "docs/screenshots/00-cover.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/screenshots/02-gehaeuse-waben-schlitze.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/screenshots/03-deckel-lueftungsschlitze.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/screenshots/04-scheibe-runde-loecher.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/screenshots/05-dialog-vorschau.png",
+      "role": "image"
+    }
+  ]
+}

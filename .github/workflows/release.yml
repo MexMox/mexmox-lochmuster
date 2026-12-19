@@ -28,6 +28,9 @@ jobs:
         run: |
           V=$(python3 -c "import json;print(json.load(open('package/plugin.json'))['version'])")
           test "v$V" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} passt nicht zu plugin.json ($V)"; exit 1; }
+          W=$(python3 -c "import json;print(json.load(open('solidcraft-workshop.json'))['version'])")
+          test "$W" = "$V" || { echo "solidcraft-workshop.json ($W) passt nicht zu plugin.json ($V)"; exit 1; }
+          grep -q "^version = \"$V\"" Cargo.toml || { echo "Cargo.toml passt nicht zu plugin.json ($V)"; exit 1; }
           echo "VERSION=$V" >> "$GITHUB_ENV"
 
       - name: Bauen
