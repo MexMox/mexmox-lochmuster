@@ -1,5 +1,5 @@
 @echo off
-rem Baut dist\mexmox-lochmuster-0.1.0.zip unter Windows (Rust, Ziel wasm32-unknown-unknown, wasm-tools)
+rem Baut dist\mexmox-lochmuster-0.1.1.zip unter Windows (Rust, Ziel wasm32-unknown-unknown, wasm-tools)
 cd /d "%~dp0"
 rem Workflow-Datei an ihren Platz legen (einmalig)
 if exist release.yml.txt if not exist .github\workflows mkdir .github\workflows
@@ -9,12 +9,12 @@ rem Icon frisch schreiben (sauberes SVG ohne Metadaten)
 cargo build --release --target wasm32-unknown-unknown || goto fehler
 wasm-tools component new target\wasm32-unknown-unknown\release\mexmox_lochmuster.wasm -o package\mexmox-lochmuster.wasm || goto fehler
 if not exist dist mkdir dist
-if exist dist\mexmox-lochmuster-0.1.0.zip del dist\mexmox-lochmuster-0.1.0.zip
+if exist dist\mexmox-lochmuster-0.1.1.zip del dist\mexmox-lochmuster-0.1.1.zip
 cd package
-tar -a -c -f ..\dist\mexmox-lochmuster-0.1.0.zip plugin.json mexmox-lochmuster.wasm icons ATTRIBUTION.md || goto fehler
+tar -a -c -f ..\dist\mexmox-lochmuster-0.1.1.zip plugin.json mexmox-lochmuster.wasm icons ATTRIBUTION.md || goto fehler
 cd ..
-certutil -hashfile dist\mexmox-lochmuster-0.1.0.zip SHA256
-echo Fertig: dist\mexmox-lochmuster-0.1.0.zip
+certutil -hashfile dist\mexmox-lochmuster-0.1.1.zip SHA256
+echo Fertig: dist\mexmox-lochmuster-0.1.1.zip
 pause
 exit /b 0
 :fehler

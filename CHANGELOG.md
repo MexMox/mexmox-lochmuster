@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 – 2026-12-19
+
+- Neuer Name / new name: **MexMox Vent & Hole Patterns**. Die id `mexmox-lochmuster` bleibt, installierte Plugins werden normal aktualisiert.
+- Release-Workflow repariert.
+
 ## 0.1.0 – 2026-12-19
 
 Erste Veröffentlichung / First release.

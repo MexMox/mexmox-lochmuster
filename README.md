@@ -1,4 +1,4 @@
-# MexMox Lochmuster – SolidCraft-Plugin
+# MexMox Vent & Hole Patterns (Lochmuster) – SolidCraft-Plugin
 
 ![Icon](package/icons/lochmuster.svg)
 
@@ -39,7 +39,7 @@ Schneidet **Lüftungsschlitze**, **runde Löcher** oder **Sechseck-Waben** in ei
 ## Installation
 
 - **Workshop:** <https://workshop.solidcraft.io/plugin/MexMox/mexmox-lochmuster> → *Open in SolidCraft*.
-- **Datei:** `mexmox-lochmuster-0.1.0.zip` aus den [Releases](https://github.com/MexMox/mexmox-lochmuster/releases) laden, in SolidCraft *Plugin installieren…* wählen.
+- **Datei:** `mexmox-lochmuster-0.1.1.zip` aus den [Releases](https://github.com/MexMox/mexmox-lochmuster/releases) laden, in SolidCraft *Plugin installieren…* wählen.
 
 Updates kommen automatisch über GitHub-Releases (`updates.github`).
 
@@ -74,7 +74,7 @@ Wie das Plugin Schritt für Schritt entsteht: *SolidCraft Projekt #33: Eigenes P
 
 ## English
 
-**MexMox Lochmuster** cuts ventilation slots, round holes or a hexagon honeycomb into a flat face of a SolidCraft model, with edge margin, web width and depth (0 = through all). The pattern is centred on the face; openings that would not fit completely are left out, so it also works on discs and irregular faces. The result is an ordinary sketch and a cut extrude in the history.
+**MexMox Vent & Hole Patterns** cuts ventilation slots, round holes or a hexagon honeycomb into a flat face of a SolidCraft model, with edge margin, web width and depth (0 = through all). The pattern is centred on the face; openings that would not fit completely are left out, so it also works on discs and irregular faces. The result is an ordinary sketch and a cut extrude in the history.
 
 Usage: *Model › Extensions › Lochmuster*, pick a flat face, choose the pattern, *Muster schneiden*. The dialog is in German: *Schlitze* = slots, *Löcher* = holes, *Waben* = honeycomb, *Steg* = web between openings, *Rand* = edge margin, *Tiefe* = depth.
 

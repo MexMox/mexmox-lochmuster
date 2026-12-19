@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "id": "mexmox-lochmuster",
-  "name": "MexMox Lochmuster",
+  "name": "MexMox Vent & Hole Patterns",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "licence": "MIT",
   "min_app_version": "0.67.1",
   "summary": "Cut ventilation slots, round holes or a hexagon honeycomb into a flat face, with edge margin, web width and depth.",
@@ -25,7 +25,7 @@
   ],
   "files": [
     {
-      "asset": "mexmox-lochmuster-0.1.0.zip",
+      "asset": "mexmox-lochmuster-0.1.1.zip",
       "role": "package"
     },
     {
