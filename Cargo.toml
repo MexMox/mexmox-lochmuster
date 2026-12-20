@@ -1,9 +1,9 @@
 [package]
 name = "mexmox-lochmuster"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2024"
 license = "MIT"
-description = "SolidCraft-Plugin: Lüftungsschlitze, Löcher und Sechseck-Waben in ebene Flächen schneiden"
+description = "SolidCraft-Plugin: Lüftungsschlitze, Löcher, Waben, Quadrate, Rauten und Lochkreise in ebene Flächen schneiden"
 repository = "https://github.com/MexMox/mexmox-lochmuster"
 publish = false
 

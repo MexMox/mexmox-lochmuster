@@ -1,9 +1,9 @@
 {
   "id": "mexmox-lochmuster",
   "name": "MexMox Vent & Hole Patterns",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "min_host_version": "0.67.1",
-  "description": "Lüftungsschlitze, runde Löcher oder Sechseck-Waben in eine ebene Fläche schneiden – mit Rand, Steg und Tiefe.",
+  "description": "Lüftungsschlitze, runde Löcher, Sechseck-Waben, Quadrate, Rauten oder einen Lochkreis in eine ebene Fläche schneiden – mit Rand, Steg und Tiefe.",
   "capabilities": [
     "commands@0.2"
   ],
@@ -26,6 +26,8 @@
       "sketch.circle.center",
       "sketch.polygon.circumscribed",
       "sketch.slot.center_to_center",
+      "sketch.rectangle.center",
+      "sketch.rectangle.rounded",
       "sketch.finish",
       "sketch.cancel",
       "inspect.classify_points",
@@ -38,7 +40,7 @@
         "input_schema": {
           "type": "object",
           "title": "Lochmuster",
-          "description": "Lüftungsschlitze, Löcher oder Waben in eine ebene Fläche schneiden",
+          "description": "Lüftungsschlitze, Löcher, Waben, Quadrate, Rauten oder einen Lochkreis in eine ebene Fläche schneiden",
           "x-solidcraft-icon": "icons/lochmuster.svg",
           "x-solidcraft-field-order": "declared",
           "x-solidcraft-submit-label": "Muster schneiden",
@@ -78,6 +80,18 @@
                 {
                   "const": "waben",
                   "title": "Sechseck-Waben"
+                },
+                {
+                  "const": "quadrate",
+                  "title": "Quadrate"
+                },
+                {
+                  "const": "rauten",
+                  "title": "Rauten"
+                },
+                {
+                  "const": "lochkreis",
+                  "title": "Lochkreis (rund angeordnet)"
                 }
               ],
               "x-solidcraft-section": "Muster"
@@ -125,6 +139,15 @@
                 "eq": "schlitze"
               }
             },
+            "schlitze_versetzt": {
+              "type": "boolean",
+              "title": "Reihen versetzt (Ziegelmuster)",
+              "default": false,
+              "x-solidcraft-visible-when": {
+                "field": "muster",
+                "eq": "schlitze"
+              }
+            },
             "durchmesser": {
               "type": "number",
               "title": "Lochdurchmesser",
@@ -156,6 +179,74 @@
               "x-solidcraft-visible-when": {
                 "field": "muster",
                 "eq": "waben"
+              }
+            },
+            "kantenlaenge": {
+              "type": "number",
+              "title": "Kantenlänge",
+              "default": 6,
+              "minimum": 1,
+              "maximum": 100,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "muster",
+                "eq": "quadrate"
+              }
+            },
+            "eckenradius": {
+              "type": "number",
+              "title": "Eckenradius",
+              "description": "0 = scharfe Ecken",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 50,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "muster",
+                "eq": "quadrate"
+              }
+            },
+            "quadrate_versetzt": {
+              "type": "boolean",
+              "title": "Reihen versetzt",
+              "default": false,
+              "x-solidcraft-visible-when": {
+                "field": "muster",
+                "eq": "quadrate"
+              }
+            },
+            "rautengroesse": {
+              "type": "number",
+              "title": "Rautengröße",
+              "description": "Abstand Spitze zu Spitze",
+              "default": 10,
+              "minimum": 2,
+              "maximum": 150,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "muster",
+                "eq": "rauten"
+              }
+            },
+            "lk_durchmesser": {
+              "type": "number",
+              "title": "Lochdurchmesser",
+              "default": 5,
+              "minimum": 1,
+              "maximum": 100,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "muster",
+                "eq": "lochkreis"
+              }
+            },
+            "mittelloch": {
+              "type": "boolean",
+              "title": "Loch in der Mitte",
+              "default": true,
+              "x-solidcraft-visible-when": {
+                "field": "muster",
+                "eq": "lochkreis"
               }
             },
             "steg": {

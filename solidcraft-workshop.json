@@ -3,10 +3,10 @@
   "id": "mexmox-lochmuster",
   "name": "MexMox Vent & Hole Patterns",
   "kind": "plugin",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "licence": "MIT",
   "min_app_version": "0.67.1",
-  "summary": "Cut ventilation slots, round holes or a hexagon honeycomb into a flat face, with edge margin, web width and depth.",
+  "summary": "Cut ventilation slots, round holes, hexagon honeycomb, squares, diamonds or a circular hole pattern into a flat face, with edge margin, web width and depth.",
   "description": "README.md",
   "category": "generators",
   "tags": [
@@ -15,7 +15,9 @@
     "pattern",
     "honeycomb",
     "enclosure",
-    "3d-printing"
+    "3d-printing",
+    "speaker-grille",
+    "diamond"
   ],
   "permissions": [
     "commands:model",
@@ -25,11 +27,31 @@
   ],
   "files": [
     {
-      "asset": "mexmox-lochmuster-0.1.1.zip",
+      "asset": "mexmox-lochmuster-0.2.0.zip",
       "role": "package"
     },
     {
       "path": "docs/screenshots/00-cover.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/screenshots/01-uebersicht.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/screenshots/06-platte-quadrate.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/screenshots/07-platte-rauten.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/screenshots/08-lautsprecher-lochkreis.png",
+      "role": "image"
+    },
+    {
+      "path": "docs/screenshots/09-deckel-ziegel-schlitze.png",
       "role": "image"
     },
     {

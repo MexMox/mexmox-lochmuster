@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 – 2026-12-20
+
+- Drei neue Muster / three new patterns: **Quadrate** (mit Eckenradius, optional versetzt), **Rauten** (diagonales Gitter), **Lochkreis** (Löcher in Ringen um die Mitte, z. B. Lautsprechergitter).
+- Lüftungsschlitze: neue Option **Reihen versetzt** (Ziegelmuster).
+- Alle versetzten Muster (Löcher, Waben, Quadrate, Rauten, Ziegel-Schlitze) liegen jetzt spiegelsymmetrisch zur Flächenmitte – die Ecken sind gleichmäßig besetzt. Das Plugin wählt automatisch die Variante, in die mehr Öffnungen passen.
+- Öffnungen außerhalb der Fläche werden jetzt vorab aussortiert – weniger Prüfbefehle, sehr feine Muster auf großen Flächen laufen nicht mehr ins Befehlslimit.
+
 ## 0.1.1 – 2026-12-19
 
 - Neuer Name / new name: **MexMox Vent & Hole Patterns**. Die id `mexmox-lochmuster` bleibt, installierte Plugins werden normal aktualisiert.
